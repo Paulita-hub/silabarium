@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Silabarium — jazz contemporáneo desde Buenos Aires."
+    />
+    <title>Silabarium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="inicio">
+      <nav class="nav" aria-label="Principal">
+        <a class="nav__link" href="#musica">MÚSICA</a>
+        <a class="nav__link" href="#shows">SHOWS</a>
+        <a class="nav__link" href="#bio">BIO</a>
+        <a class="nav__link" href="#contacto">CONTACTO</a>
+      </nav>
+
+      <h1 class="hero__title">SILABARIUM</h1>
+
+      <div class="hero__footer">
+        <p class="hero__tagline">Jazz contemporáneo desde Buenos Aires</p>
+        <div class="social" aria-label="Redes sociales">
+          <a class="social__link" href="#" aria-label="Spotify">
+            <img src="assets/icon-social.svg" alt="" />
+          </a>
+          <a class="social__link" href="#" aria-label="Instagram">
+            <img src="assets/icon-social.svg" alt="" />
+          </a>
+          <a class="social__link" href="#" aria-label="YouTube">
+            <img src="assets/icon-social.svg" alt="" />
+          </a>
+          <a class="social__link" href="#" aria-label="Bandcamp">
+            <img src="assets/icon-social.svg" alt="" />
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="album" id="musica" aria-labelledby="album-heading">
+        <div class="album__inner">
+          <!-- Reemplazar con assets/album-cover.jpg cuando tengas la imagen -->
+          <img
+            class="album__cover"
+            src="assets/album-cover.svg"
+            alt="Portada de Neishon Silabarium"
+            width="356"
+            height="360"
+          />
+          <h2 class="album__title" id="album-heading">
+            <span class="album__title-bold">Neishon</span>
+            <span class="album__title-light">Silabarium</span>
+          </h2>
+          <div class="album__player" aria-label="Reproductor">
+            <div class="album__progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            <button class="album__play" type="button" aria-label="Reproducir">
+              <img src="assets/icon-play.svg" alt="" width="112" height="62" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="dark">
+        <section class="shows" id="shows" aria-labelledby="shows-heading">
+          <h2 class="section-title" id="shows-heading">PRÓXIMOS SHOWS</h2>
+
+          <ul class="shows__list">
+            <li class="show">
+              <span class="show__date">17/07</span>
+              <span class="show__venue">PREZ</span>
+              <a class="btn btn--pill" href="#">TICKETS</a>
+            </li>
+            <li class="show show--highlight">
+              <span class="show__date">03/06</span>
+              <span class="show__venue">LA FÁBRICA</span>
+              <a class="btn btn--pill" href="#">TICKETS</a>
+            </li>
+            <li class="show show--empty" aria-hidden="true"></li>
+            <li class="show">
+              <span class="show__date">25/07</span>
+              <span class="show__venue">THE LIFT</span>
+              <a class="btn btn--pill" href="#">TICKETS</a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="bio" id="bio" aria-labelledby="bio-heading">
+          <div class="bio__image">
+            <!-- Reemplazar con assets/bio.jpg cuando tengas la imagen -->
+            <img src="assets/bio.svg" alt="" width="1454" height="1163" />
+          </div>
+          <div class="bio__content">
+            <p class="bio__text" id="bio-heading">
+              Silabarium es un proyecto de jazz contemporáneo y groove activo
+              desde 2021, integrado por Matías Jarsun (piano), Valentín Roitman
+              (saxofón) y Federico Feld (batería). El grupo desarrolla una
+              propuesta centrada en repertorio original, con una fuerte impronta
+              en la improvisación y la interacción colectiva.
+            </p>
+            <a class="btn btn--pill btn--center" href="#bio">DESCUBRÍ MÁS</a>
+          </div>
+        </section>
+
+        <section class="contact" id="contacto" aria-labelledby="contact-heading">
+          <h2 class="section-title" id="contact-heading">CONTACTANOS</h2>
+
+          <div class="social social--contact" aria-label="Redes sociales">
+            <a class="social__link" href="#" aria-label="Spotify">
+              <img src="assets/icon-social.svg" alt="" />
+            </a>
+            <a class="social__link" href="#" aria-label="Instagram">
+              <img src="assets/icon-social.svg" alt="" />
+            </a>
+            <a class="social__link" href="#" aria-label="YouTube">
+              <img src="assets/icon-social.svg" alt="" />
+            </a>
+            <a class="social__link" href="#" aria-label="Bandcamp">
+              <img src="assets/icon-social.svg" alt="" />
+            </a>
+          </div>
+
+          <form class="contact__form" action="#" method="post">
+            <label class="field">
+              <span class="visually-hidden">Nombre</span>
+              <input type="text" name="nombre" placeholder="NOMBRE" />
+            </label>
+            <label class="field">
+              <span class="field__label">MAIL</span>
+              <input type="email" name="mail" placeholder="" />
+            </label>
+            <label class="field field--message">
+              <span class="visually-hidden">Mensaje</span>
+              <textarea name="mensaje" placeholder="MENSAJE" rows="4"></textarea>
+            </label>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        © 2025 Silabarium · Todos los derechos reservados — diseño web por
+        estudio amenÁbar
+      </p>
+    </footer>
+  </body>
+</html>
