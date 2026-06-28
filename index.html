@@ -8,142 +8,403 @@
       content="Silabarium — jazz contemporáneo desde Buenos Aires."
     />
     <title>Silabarium</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/assets/fonts/HelveticaNeue-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        if (!window.matchMedia("(max-width: 768px)").matches) return;
+        var bio = new Image();
+        bio.decoding = "async";
+        bio.fetchPriority = "high";
+        bio.src = "/assets/bio-mobile.jpg";
+      })();
+    </script>
   </head>
   <body>
-    <header class="hero" id="inicio">
+    <header class="site-nav">
       <nav class="nav" aria-label="Principal">
         <a class="nav__link" href="#musica">MÚSICA</a>
         <a class="nav__link" href="#shows">SHOWS</a>
         <a class="nav__link" href="#bio">BIO</a>
         <a class="nav__link" href="#contacto">CONTACTO</a>
       </nav>
-
-      <h1 class="hero__title">SILABARIUM</h1>
-
-      <div class="hero__footer">
-        <p class="hero__tagline">Jazz contemporáneo desde Buenos Aires</p>
-        <div class="social" aria-label="Redes sociales">
-          <a class="social__link" href="#" aria-label="Spotify">
-            <img src="assets/icon-social.svg" alt="" />
-          </a>
-          <a class="social__link" href="#" aria-label="Instagram">
-            <img src="assets/icon-social.svg" alt="" />
-          </a>
-          <a class="social__link" href="#" aria-label="YouTube">
-            <img src="assets/icon-social.svg" alt="" />
-          </a>
-          <a class="social__link" href="#" aria-label="Bandcamp">
-            <img src="assets/icon-social.svg" alt="" />
-          </a>
-        </div>
-      </div>
     </header>
 
     <main>
-      <section class="album" id="musica" aria-labelledby="album-heading">
-        <div class="album__inner">
-          <!-- Reemplazar con assets/album-cover.jpg cuando tengas la imagen -->
-          <img
-            class="album__cover"
-            src="assets/album-cover.svg"
-            alt="Portada de Neishon Silabarium"
-            width="356"
-            height="360"
-          />
-          <h2 class="album__title" id="album-heading">
-            <span class="album__title-bold">Neishon</span>
-            <span class="album__title-light">Silabarium</span>
-          </h2>
-          <div class="album__player" aria-label="Reproductor">
-            <div class="album__progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
-            <button class="album__play" type="button" aria-label="Reproducir">
-              <img src="assets/icon-play.svg" alt="" width="112" height="62" />
-            </button>
+      <div class="hero-stage">
+        <header class="hero" id="inicio">
+          <h1 class="hero__title">
+            <img
+              class="hero__logo"
+              src="/assets/silabarium.svg"
+              alt="Silabarium"
+              width="300"
+              height="74"
+            />
+          </h1>
+
+          <div class="hero__footer">
+            <p class="hero__tagline">Chill jazz desde Buenos Aires</p>
+            <div class="social" aria-label="Redes sociales">
+              <a
+                class="social__link"
+                href="https://www.instagram.com/silabarium/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
+                <img src="/assets/iconos-01.svg" alt="" />
+              </a>
+              <a
+                class="social__link"
+                href="https://www.youtube.com/@Silabarium"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+              >
+                <img src="/assets/iconos-03.svg" alt="" />
+              </a>
+              <a class="social__link" href="#" aria-label="Facebook">
+                <img src="/assets/iconos-04.svg" alt="" />
+              </a>
+              <a
+                class="social__link"
+                href="https://open.spotify.com/intl-es/artist/7grhVglpVVQkFc690ogyq7?si=0PUxdj83R9eQLiOoiA29Fw&nd=1&dlsi=a211b2bb69e44a6d"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Spotify"
+              >
+                <img src="/assets/iconos-02.svg" alt="" />
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </header>
+
+        <section class="album" id="musica" aria-label="Música">
+          <div class="album__inner">
+            <div class="album__spotify">
+              <iframe
+                title="Reproducir Elementos de Silabarium en Spotify"
+                src="https://open.spotify.com/embed/album/3q8JRtbCKuxWwfessQgqLR?utm_source=generator&theme=0"
+                width="100%"
+                height="520"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <div class="dark">
-        <section class="shows" id="shows" aria-labelledby="shows-heading">
-          <h2 class="section-title" id="shows-heading">PRÓXIMOS SHOWS</h2>
+        <div class="bio-stage">
+          <section class="shows" id="shows" aria-labelledby="shows-heading">
+            <div class="shows__inner">
+              <h2 class="section-title" id="shows-heading">PRÓXIMOS SHOWS</h2>
 
-          <ul class="shows__list">
-            <li class="show">
-              <span class="show__date">17/07</span>
-              <span class="show__venue">PREZ</span>
-              <a class="btn btn--pill" href="#">TICKETS</a>
-            </li>
-            <li class="show show--highlight">
-              <span class="show__date">03/06</span>
-              <span class="show__venue">LA FÁBRICA</span>
-              <a class="btn btn--pill" href="#">TICKETS</a>
-            </li>
-            <li class="show show--empty" aria-hidden="true"></li>
-            <li class="show">
-              <span class="show__date">25/07</span>
-              <span class="show__venue">THE LIFT</span>
-              <a class="btn btn--pill" href="#">TICKETS</a>
-            </li>
-          </ul>
-        </section>
+              <ul class="shows__list">
+                <li class="show">
+                  <span class="show__date">11/07</span>
+                  <span class="show__venue">PREZ</span>
+                  <a class="btn btn--pill" href="#">TICKETS</a>
+                </li>
+                <li class="show">
+                  <span class="show__date">03/08</span>
+                  <span class="show__venue">BEBOP</span>
+                  <a class="btn btn--pill" href="#">TICKETS</a>
+                </li>
+                <li class="show">
+                  <span class="show__date">--</span>
+                  <span class="show__venue">--</span>
+                  <a class="btn btn--pill" href="#">TICKETS</a>
+                </li>
+              </ul>
+            </div>
+          </section>
 
-        <section class="bio" id="bio" aria-labelledby="bio-heading">
-          <div class="bio__image">
-            <!-- Reemplazar con assets/bio.jpg cuando tengas la imagen -->
-            <img src="assets/bio.svg" alt="" width="1454" height="1163" />
+          <div class="bio-stage__photo" aria-hidden="true">
+            <picture>
+              <source
+                media="(min-width: 769px)"
+                srcset="/assets/bio.jpg"
+              />
+              <img
+                src="/assets/bio-mobile.jpg"
+                alt="Silabarium en vivo: piano, contrabajo, saxofón y batería en escenario"
+                width="1024"
+                height="819"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
           </div>
-          <div class="bio__content">
-            <p class="bio__text" id="bio-heading">
-              Silabarium es un proyecto de jazz contemporáneo y groove activo
-              desde 2021, integrado por Matías Jarsun (piano), Valentín Roitman
-              (saxofón) y Federico Feld (batería). El grupo desarrolla una
-              propuesta centrada en repertorio original, con una fuerte impronta
-              en la improvisación y la interacción colectiva.
-            </p>
-            <a class="btn btn--pill btn--center" href="#bio">DESCUBRÍ MÁS</a>
-          </div>
-        </section>
+
+          <div class="glass-stage">
+          <section class="bio" id="bio" aria-labelledby="bio-heading">
+            <div class="bio__content">
+              <div class="bio__text" id="bio-heading">
+                <p>
+                  Silabarium <strong>es un proyecto de chill jazz</strong> surgido en 2022 en la
+                  Ciudad de Buenos Aires.
+                </p>
+                <p>
+                  Actualmente está <strong>liderado por Matías Jarsun (piano y
+                  teclados) y Valentín Roitman (saxo)</strong>, quienes desarrollan una
+                  propuesta basada en composiciones y arreglos originales que
+                  combinan elementos del jazz contemporáneo, el groove, la
+                  improvisación y las músicas urbanas.
+                </p>
+                <p>
+                  Su sonido se caracteriza por una estética relajada y
+                  cinematográfica, donde conviven la exploración armónica del
+                  jazz moderno, la profundidad del groove y la sensibilidad de
+                  las nuevas corrientes de la música instrumental
+                  contemporánea. <strong>La interacción colectiva, la improvisación y la
+                  búsqueda de una identidad propia son pilares centrales de su
+                  propuesta artística.</strong>
+                </p>
+                <p>
+                  El proyecto <strong>se presenta en distintos formatos, desde trío
+                  hasta sexteto</strong>, incorporando según la ocasión instrumentos de
+                  viento como trompeta y trombón, lo que le permite explorar
+                  diferentes colores sonoros y dinámicas escénicas.
+                </p>
+                <p>
+                  Desde su creación, el grupo <strong>se ha presentado en diversos
+                  espacios y festivales de Argentina, entre ellos Prez Jazz
+                  &amp; Music Club, Congo Club Cultural, Borges 1975, Centro
+                  Cultural Nueva Uriarte, Nempla y la Sala Caras y Caretas</strong>, donde
+                  realizó el concierto de cierre del Festival de Jazz Argentino
+                  (FEJA).
+                </p>
+                <p>
+                  En 2024 lanzó su primer álbum de estudio y <strong>actualmente se
+                  encuentra trabajando en la producción de su segundo disco.</strong>
+                </p>
+              </div>
+              <a
+                class="btn btn--pill btn--glass btn--center"
+                href="https://indiehoy.com/descubrir/silabarium-es-una-bocanada-virtuosa-y-elegante-de-jazz-argentino/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Nota en Indie Hoy
+                <svg
+                  class="btn__arrow"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1 1L13 13M13 13H5M13 13V5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="square"
+                  />
+                </svg>
+              </a>
+            </div>
+            <div class="bio__image">
+              <ul class="bio-gallery" aria-label="Galería de fotos">
+                <li>
+                  <button
+                    type="button"
+                    class="bio-gallery__item"
+                    data-gallery-index="0"
+                    aria-label="Ver foto 1 de 8"
+                  >
+                    <img
+                      src="/assets/gallery/gallery-01.jpg"
+                      alt="Silabarium en vivo"
+                      loading="lazy"
+                      width="1024"
+                      height="683"
+                    />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="bio-gallery__item"
+                    data-gallery-index="1"
+                    aria-label="Ver foto 2 de 8"
+                  >
+                    <img
+                      src="/assets/gallery/gallery-02.jpg"
+                      alt="Silabarium en vivo"
+                      loading="lazy"
+                      width="1024"
+                      height="683"
+                    />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="bio-gallery__item"
+                    data-gallery-index="2"
+                    aria-label="Ver foto 3 de 8"
+                  >
+                    <img
+                      src="/assets/gallery/gallery-03.jpg"
+                      alt="Silabarium en vivo"
+                      loading="lazy"
+                      width="1024"
+                      height="683"
+                    />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="bio-gallery__item"
+                    data-gallery-index="3"
+                    aria-label="Ver foto 4 de 8"
+                  >
+                    <img
+                      src="/assets/gallery/gallery-04.jpg"
+                      alt="Silabarium en vivo"
+                      loading="lazy"
+                      width="1024"
+                      height="683"
+                    />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="bio-gallery__item"
+                    data-gallery-index="4"
+                    aria-label="Ver foto 5 de 8"
+                  >
+                    <img
+                      src="/assets/gallery/gallery-05.jpg"
+                      alt="Silabarium en vivo"
+                      loading="lazy"
+                      width="1024"
+                      height="819"
+                    />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="bio-gallery__item"
+                    data-gallery-index="5"
+                    aria-label="Ver foto 6 de 8"
+                  >
+                    <img
+                      src="/assets/gallery/gallery-06.jpg"
+                      alt="Silabarium en vivo"
+                      loading="lazy"
+                      width="1024"
+                      height="683"
+                    />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="bio-gallery__item"
+                    data-gallery-index="6"
+                    aria-label="Ver foto 7 de 8"
+                  >
+                    <img
+                      src="/assets/gallery/gallery-07.jpg"
+                      alt="Silabarium en vivo"
+                      loading="lazy"
+                      width="1024"
+                      height="683"
+                    />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="bio-gallery__item"
+                    data-gallery-index="7"
+                    aria-label="Ver foto 8 de 8"
+                  >
+                    <img
+                      src="/assets/gallery/gallery-08.jpg"
+                      alt="Silabarium en vivo"
+                      loading="lazy"
+                      width="1024"
+                      height="819"
+                    />
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </section>
 
         <section class="contact" id="contacto" aria-labelledby="contact-heading">
           <h2 class="section-title" id="contact-heading">CONTACTANOS</h2>
 
-          <div class="social social--contact" aria-label="Redes sociales">
-            <a class="social__link" href="#" aria-label="Spotify">
-              <img src="assets/icon-social.svg" alt="" />
+          <div class="social social--contact" aria-label="Contacto y redes sociales">
+            <a
+              class="social__link"
+              href="https://www.instagram.com/silabarium/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <img src="/assets/iconos-01.svg" alt="" />
             </a>
-            <a class="social__link" href="#" aria-label="Instagram">
-              <img src="assets/icon-social.svg" alt="" />
+            <a class="social__link" href="mailto:silabarium.ok@gmail.com" aria-label="Email">
+              <img src="/assets/iconos-06.svg" alt="" />
             </a>
-            <a class="social__link" href="#" aria-label="YouTube">
-              <img src="assets/icon-social.svg" alt="" />
+            <a
+              class="social__link"
+              href="https://wa.me/5491135180907"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+            >
+              <img src="/assets/iconos-05.svg" alt="" />
             </a>
-            <a class="social__link" href="#" aria-label="Bandcamp">
-              <img src="assets/icon-social.svg" alt="" />
+            <a class="social__link" href="#" aria-label="Facebook">
+              <img src="/assets/iconos-04.svg" alt="" />
             </a>
           </div>
 
-          <form class="contact__form" action="#" method="post">
+          <form
+            class="contact__form"
+            action="https://formsubmit.co/silabarium.ok@gmail.com"
+            method="POST"
+          >
+            <input type="hidden" name="_subject" value="Nuevo mensaje — Silabarium" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" />
+            <div class="contact__form-row">
+              <label class="field">
+                <span class="visually-hidden">Nombre</span>
+                <input type="text" name="nombre" placeholder="NOMBRE" required />
+              </label>
+              <label class="field">
+                <span class="visually-hidden">Mail</span>
+                <input type="email" name="mail" placeholder="MAIL" required />
+              </label>
+            </div>
             <label class="field">
-              <span class="visually-hidden">Nombre</span>
-              <input type="text" name="nombre" placeholder="NOMBRE" />
-            </label>
-            <label class="field">
-              <span class="field__label">MAIL</span>
-              <input type="email" name="mail" placeholder="" />
-            </label>
-            <label class="field field--message">
               <span class="visually-hidden">Mensaje</span>
-              <textarea name="mensaje" placeholder="MENSAJE" rows="4"></textarea>
+              <input type="text" name="mensaje" placeholder="MENSAJE" required />
             </label>
+            <button class="contact__submit" type="submit">ENVIAR</button>
           </form>
         </section>
+          </div>
+        </div>
       </div>
     </main>
 
@@ -153,5 +414,30 @@
         estudio amenÁbar
       </p>
     </footer>
+
+    <div
+      class="lightbox"
+      id="gallery-lightbox"
+      hidden
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Galería de fotos"
+    >
+      <button class="lightbox__close" type="button" aria-label="Cerrar">
+        ×
+      </button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Foto anterior">
+        ‹
+      </button>
+      <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Foto siguiente">
+        ›
+      </button>
+      <img class="lightbox__image" src="" alt="Silabarium en vivo" />
+    </div>
+
+    <script src="/nav.js"></script>
+    <script src="/bio-photo.js"></script>
+    <script src="/gallery.js"></script>
   </body>
 </html>
