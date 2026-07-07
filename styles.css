@@ -22,6 +22,7 @@
   --glass-bg: rgba(255, 255, 255, 0.1);
   --glass-section-bg: rgba(4, 2, 1, 0.62);
   --content-frame-width: min(80%, 44.8rem);
+  --hero-vh: 100vh;
 }
 
 @font-face {
@@ -63,7 +64,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-white);
+  background-color: var(--color-bg-dark);
   color: var(--color-white);
   font-family: var(--font-body);
   font-weight: 400;
@@ -100,13 +101,15 @@ textarea {
   border: 0;
 }
 
-/* —— Hero stage (hero + música) —— */
+/* —— Hero stage —— */
 
 .hero-stage {
   position: relative;
   isolation: isolate;
+  z-index: 1;
 }
 
+/* Desktop: fondo con parallax */
 .hero-stage::before {
   content: "";
   position: absolute;
@@ -114,12 +117,20 @@ textarea {
   z-index: 0;
   background:
     linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45)),
-    url("/assets/hero.jpg") center / cover no-repeat;
+    url("/assets/hero.jpg") 30% center / cover no-repeat;
   background-attachment: fixed;
   background-color: #1a1a1a;
   pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
+/* Cuando el contenido del hero termina, el fondo desaparece */
+.hero-stage.is-bg-ended::before {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Efecto glass sobre el hero */
 .hero-stage::after {
   content: "";
   position: absolute;
@@ -166,15 +177,24 @@ textarea {
 
 .hero-stage > * {
   position: relative;
+}
+
+.hero-stage > .hero {
   z-index: 2;
+}
+
+.hero-stage > .album {
+  z-index: 3;
+  isolation: isolate;
+  transform: translateZ(0);
 }
 
 /* —— Hero —— */
 
 .hero {
   position: relative;
-  min-height: 872px;
-  min-height: 100svh;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -223,6 +243,13 @@ textarea {
   pointer-events: auto;
 }
 
+.site-nav.is-scrolled {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  transition: background 0.3s ease;
+}
+
 .site-nav.is-reveal {
   visibility: visible;
   padding: 0 var(--page-padding);
@@ -247,6 +274,22 @@ textarea {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
+}
+
+@media (min-width: 769px) {
+  .site-nav {
+    padding-top: clamp(0.875rem, 1.75vw, 1.5rem);
+  }
+
+  .site-nav.is-reveal .nav {
+    padding-top: clamp(0.75rem, 1.5vw, 1.125rem);
+    padding-bottom: clamp(0.75rem, 1.5vw, 1.125rem);
+  }
+
+  .hero__logo {
+    width: min(90vw, 42rem);
+    aspect-ratio: 595.276 / 184.548;
+  }
 }
 
 @media (hover: hover) {
@@ -309,6 +352,7 @@ textarea {
   display: block;
   width: min(92vw, 42rem);
   height: auto;
+  aspect-ratio: 595.276 / 184.548;
   margin: 0 auto;
 }
 
@@ -398,6 +442,7 @@ textarea {
   padding: clamp(5rem, 12vh, 7rem) var(--page-padding)
     clamp(2rem, 4vw, 3rem);
   scroll-margin-top: 0;
+  background-color: var(--color-black);
 }
 
 .album__inner {
@@ -428,10 +473,15 @@ textarea {
 }
 
 .album__spotify {
+  position: relative;
+  z-index: 1;
   width: 100%;
+  transform: translateZ(1px);
 }
 
 .album__spotify iframe {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 520px;
@@ -442,6 +492,8 @@ textarea {
 /* —— Dark sections —— */
 
 .dark {
+  position: relative;
+  z-index: 2;
   background: var(--color-bg-dark);
 }
 
@@ -610,6 +662,7 @@ textarea {
   object-fit: cover;
   opacity: 0;
   visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .bio-stage__photo picture {
@@ -737,10 +790,16 @@ textarea {
   background: rgba(4, 2, 1, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .lightbox[hidden] {
-  display: none;
+  display: grid !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .lightbox__image {
@@ -813,6 +872,7 @@ textarea {
   font-size: clamp(0.8rem, 1.36vw, 1.25rem);
   font-weight: 100;
   line-height: 1.45;
+  scroll-margin-top: clamp(5rem, 14vh, 8rem);
 }
 
 .bio__text strong {
@@ -900,6 +960,32 @@ textarea {
   opacity: 0.85;
 }
 
+.contact__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.contact__feedback {
+  margin: 0;
+  padding: 0.85rem clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-white);
+  border-radius: var(--radius-pill);
+  text-align: center;
+  font-size: var(--text-nav);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.contact__feedback.is-success {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.contact__feedback.is-error {
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
 /* —— Footer —— */
 
 .site-footer {
@@ -927,38 +1013,106 @@ textarea {
 /* —— Responsive —— */
 
 @media (max-width: 768px) {
-  .hero-stage::before {
-    background-image:
-      linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.48)),
-      url("/assets/hero-mobile.jpg");
-    background-position: center 32%;
-    background-size: cover;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
+  /* Mobile: eliminamos el fondo desktop y el glass */
+  .hero-stage {
+    background-color: transparent;
   }
 
+  .hero-stage::before {
+    display: none;
+  }
+
+  .hero-stage.is-bg-ended::before {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .hero-stage::after {
+    display: none;
+  }
+
+  .album {
+    background-color: var(--color-black);
+  }
+
+  /* Mobile: hero a altura exacta del viewport (ver hero-fix.js) */
   .hero {
-    min-height: 100svh;
-    min-height: 100dvh;
+    position: relative;
+    min-height: var(--hero-vh, 100vh);
+    height: var(--hero-vh, 100vh);
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    isolation: auto;
+    background-color: #1a1a1a;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.35)),
+      url("/assets/hero-mobile.jpg") center top / cover no-repeat;
+    background-color: #1a1a1a;
+    pointer-events: none;
+  }
+
+  .hero__title {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    padding-top: clamp(5.5rem, 16svh, 7.5rem);
-    padding-bottom: clamp(10rem, 28svh, 13rem);
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: clamp(4.5rem, 12vw, 5.5rem) var(--page-padding) 0;
+    box-sizing: border-box;
   }
 
   .hero__logo {
-    width: min(86vw, 17.5rem);
+    width: min(100vw, 26.25rem);
     max-width: 100%;
     height: auto;
+    aspect-ratio: 595.276 / 184.548;
+    flex-shrink: 0;
   }
 
   .hero__footer {
-    bottom: clamp(1.75rem, 6svh, 3rem);
-    width: min(100%, var(--content-frame-width));
+    position: relative;
+    z-index: 1;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    flex-shrink: 0;
+    width: 100%;
+    padding: 1.25rem var(--page-padding) max(1.25rem, env(safe-area-inset-bottom));
+    background: var(--color-bg-dark);
+    box-sizing: border-box;
   }
 
   .social__link {
     width: 44px;
     height: 44px;
+  }
+
+  .hero .social__link {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hero .social__link img {
+    filter: none;
   }
 
   .site-nav.is-scrolled.is-hero,
@@ -997,39 +1151,39 @@ textarea {
 
   .shows {
     z-index: 2;
-    background: var(--color-bg-dark);
+    background: linear-gradient(
+      var(--color-bg-dark) 0%,
+      var(--color-bg-dark) 38%,
+      rgba(4, 2, 1, 0.55) 55%,
+      transparent 72%
+    );
+    padding-bottom: clamp(0.5rem, 1.5vw, 0.875rem);
   }
 
   .bio-stage__photo {
-    margin: clamp(1.875rem, 4.5vw, 3rem) auto 0;
+    margin: clamp(-0.75rem, -2vw, 0) auto 0;
   }
 
-  .bio-stage__photo.is-visible::before {
-    content: "";
-    position: fixed;
-    left: 50%;
-    top: var(--bio-photo-fixed-top, clamp(7.5rem, 21vh, 12rem));
+  .bio-stage__photo img {
+    display: block;
     width: var(--bio-photo-width);
-    aspect-ratio: 1024 / 819;
-    transform: translateX(-50%) scale(var(--bio-photo-scale, 1));
-    transform-origin: top center;
-    background: url("/assets/bio-mobile.jpg") center / cover no-repeat;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .bio-stage__photo.is-visible.is-ready::before {
+    height: auto;
+    object-fit: cover;
     opacity: 0;
-    transition: opacity 0.15s ease;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
   }
 
   .bio-stage__photo.is-visible img {
-    top: var(--bio-photo-fixed-top, clamp(7.5rem, 21vh, 12rem));
+    position: fixed;
+    left: 50%;
+    top: 50vh;
+    transform: translateX(-50%);
+    z-index: 0;
     clip-path: none;
-    transform: translateX(-50%) scale(var(--bio-photo-scale, 1));
-    transform-origin: top center;
     visibility: visible;
     opacity: 1;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
   }
 
   .bio {
@@ -1042,5 +1196,14 @@ textarea {
 
   .contact__form-row {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Fallback CSS antes de que cargue JS (solo Safari iOS) */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 768px) {
+    :root:not(.js-hero-fixed) {
+      --hero-vh: -webkit-fill-available;
+    }
   }
 }

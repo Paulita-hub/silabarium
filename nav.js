@@ -19,7 +19,12 @@
   }
 
   function scrollToTarget(target) {
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    const scrollTarget =
+      target.id === "bio"
+        ? document.getElementById("bio-heading") || target
+        : target;
+
+    scrollTarget.scrollIntoView({ behavior: "smooth", block: "start" });
     window.setTimeout(update, 500);
   }
 

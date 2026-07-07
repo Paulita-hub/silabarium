@@ -2,29 +2,54 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="Silabarium — jazz contemporáneo desde Buenos Aires."
     />
     <title>Silabarium</title>
+    <link rel="icon" href="/assets/flavicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link
       rel="preload"
-      href="/assets/fonts/HelveticaNeue-Regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
+      as="image"
+      href="/assets/silabarium.svg"
+      type="image/svg+xml"
+      media="(max-width: 768px)"
+      fetchpriority="high"
     />
-    <script>
-      (function () {
-        if (!window.matchMedia("(max-width: 768px)").matches) return;
-        var bio = new Image();
-        bio.decoding = "async";
-        bio.fetchPriority = "high";
-        bio.src = "/assets/bio-mobile.jpg";
-      })();
-    </script>
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/silabarium.svg"
+      type="image/svg+xml"
+      media="(min-width: 769px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/hero-mobile.jpg"
+      media="(max-width: 768px)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/hero.jpg"
+      media="(min-width: 769px)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/bio-mobile.jpg"
+      media="(max-width: 768px)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/bio.jpg"
+      media="(min-width: 769px)"
+    />
   </head>
   <body>
     <header class="site-nav">
@@ -44,8 +69,8 @@
               class="hero__logo"
               src="/assets/silabarium.svg"
               alt="Silabarium"
-              width="300"
-              height="74"
+              width="595"
+              height="185"
             />
           </h1>
 
@@ -110,19 +135,14 @@
 
               <ul class="shows__list">
                 <li class="show">
-                  <span class="show__date">11/07</span>
-                  <span class="show__venue">PREZ</span>
-                  <a class="btn btn--pill" href="#">TICKETS</a>
-                </li>
-                <li class="show">
-                  <span class="show__date">03/08</span>
+                  <span class="show__date">04/08</span>
                   <span class="show__venue">BEBOP</span>
-                  <a class="btn btn--pill" href="#">TICKETS</a>
-                </li>
-                <li class="show">
-                  <span class="show__date">--</span>
-                  <span class="show__venue">--</span>
-                  <a class="btn btn--pill" href="#">TICKETS</a>
+                  <a
+                    class="btn btn--pill"
+                    href="https://ticketera.bebopclub.com.ar/evento/4c3f2b68-d989-45c4-b28e-2d47f462a4ee"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >TICKETS</a>
                 </li>
               </ul>
             </div>
@@ -130,11 +150,9 @@
 
           <div class="bio-stage__photo" aria-hidden="true">
             <picture>
-              <source
-                media="(min-width: 769px)"
-                srcset="/assets/bio.jpg"
-              />
+              <source media="(min-width: 769px)" srcset="/assets/bio.jpg" />
               <img
+                id="bio-photo"
                 src="/assets/bio-mobile.jpg"
                 alt="Silabarium en vivo: piano, contrabajo, saxofón y batería en escenario"
                 width="1024"
@@ -385,6 +403,11 @@
             <input type="hidden" name="_subject" value="Nuevo mensaje — Silabarium" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_template" value="table" />
+            <input
+              type="hidden"
+              name="_cc"
+              value="matijarsun@gmail.com,valentinroitman1@gmail.com"
+            />
             <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" />
             <div class="contact__form-row">
               <label class="field">
@@ -401,6 +424,13 @@
               <input type="text" name="mensaje" placeholder="MENSAJE" required />
             </label>
             <button class="contact__submit" type="submit">ENVIAR</button>
+            <p
+              class="contact__feedback"
+              id="contact-feedback"
+              hidden
+              role="status"
+              aria-live="polite"
+            ></p>
           </form>
         </section>
           </div>
@@ -436,8 +466,11 @@
       <img class="lightbox__image" src="" alt="Silabarium en vivo" />
     </div>
 
+    <script src="/hero-fix.js"></script>
     <script src="/nav.js"></script>
+    <script src="/hero-bg.js"></script>
     <script src="/bio-photo.js"></script>
     <script src="/gallery.js"></script>
+    <script src="/contact-form.js"></script>
   </body>
 </html>
