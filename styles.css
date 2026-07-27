@@ -361,7 +361,7 @@ textarea {
   bottom: clamp(2rem, 6vw, 5rem);
   left: 50%;
   transform: translateX(-50%);
-  width: min(100%, 40rem);
+  width: min(100%, var(--content-frame-width));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -379,6 +379,9 @@ textarea {
   justify-content: center;
   align-items: center;
   gap: clamp(1rem, 3vw, 2.9rem);
+  width: 100%;
+  max-width: var(--content-frame-width);
+  margin-inline: auto;
 }
 
 .social__link {
