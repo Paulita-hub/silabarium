@@ -210,17 +210,53 @@ main {
   pointer-events: auto;
 }
 
-.site-nav.is-scrolled {
+/* Si scrolleás dentro del hero, la nav puede ocultarse */
+.site-nav.is-hero.is-scrolled:not(.is-temp-visible) .nav {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-nav.is-hero.is-scrolled:not(.is-temp-visible) {
+  pointer-events: none;
+}
+
+.site-nav.is-hero.is-temp-visible .nav,
+.site-nav.is-reveal.is-temp-visible .nav {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.site-nav.is-hero.is-temp-visible,
+.site-nav.is-reveal.is-temp-visible {
+  visibility: visible;
+  pointer-events: auto;
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  transition: background 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  transition:
+    opacity 0.35s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.site-nav.is-scrolled.is-hero {
+  padding-bottom: clamp(0.825rem, 2.2vw, 1.1rem);
 }
 
 .site-nav.is-reveal {
   visibility: visible;
   padding: 0 var(--page-padding);
   pointer-events: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 0;
+  box-shadow: none;
 }
 
 .site-nav.is-reveal::before {
@@ -244,10 +280,6 @@ main {
   pointer-events: none;
 }
 
-.site-nav.is-scrolled.is-hero {
-  padding-bottom: clamp(0.825rem, 2.2vw, 1.1rem);
-}
-
 @media (min-width: 769px) {
   .site-nav {
     padding-top: clamp(0.875rem, 1.75vw, 1.5rem);
@@ -268,6 +300,11 @@ main {
   .site-nav.is-reveal:hover,
   .site-nav.is-reveal:focus-within {
     pointer-events: auto;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
   }
 
   .site-nav.is-reveal:hover::before,
@@ -286,16 +323,6 @@ main {
 @media (hover: none) {
   .site-nav.is-reveal::before {
     pointer-events: none;
-  }
-
-  .site-nav.is-reveal {
-    pointer-events: auto;
-  }
-
-  .site-nav.is-reveal .nav {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
   }
 }
 
@@ -1152,19 +1179,6 @@ main {
 
   .hero .social__link img {
     filter: none;
-  }
-
-  .site-nav.is-scrolled.is-hero,
-  .site-nav.is-scrolled.is-reveal {
-    background: var(--glass-bg);
-    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
-    transition:
-      background 0.3s ease,
-      border-color 0.3s ease,
-      box-shadow 0.3s ease;
   }
 
   .site-nav.is-scrolled.is-hero {
