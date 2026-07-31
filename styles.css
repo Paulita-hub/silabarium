@@ -101,79 +101,48 @@ textarea {
   border: 0;
 }
 
-/* —— Hero stage —— */
+/* —— Hero backdrop (fixed behind hero + iframe) —— */
 
-.hero-stage {
-  position: relative;
-  isolation: isolate;
-  z-index: 1;
-}
-
-/* Desktop: fondo con parallax */
-.hero-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+.hero-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
-  background:
-    linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45)),
-    url("/assets/hero.jpg") 30% center / cover no-repeat;
-  background-attachment: fixed;
-  background-color: #1a1a1a;
   pointer-events: none;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
+    url("/assets/hero.jpg") 30% center / cover no-repeat;
+  background-color: #1a1a1a;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
-/* Cuando el contenido del hero termina, el fondo desaparece */
-.hero-stage.is-bg-ended::before {
+.hero-backdrop.is-ended {
   opacity: 0;
   visibility: hidden;
 }
 
-/* Efecto glass sobre el hero */
-.hero-stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+main {
+  position: relative;
   z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.02) 50%,
-    rgba(255, 255, 255, 0.06) 62%,
-    rgba(255, 255, 255, 0.1) 74%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 50%,
-    rgba(0, 0, 0, 0.05) 58%,
-    rgba(0, 0, 0, 0.12) 64%,
-    rgba(0, 0, 0, 0.22) 70%,
-    rgba(0, 0, 0, 0.35) 76%,
-    rgba(0, 0, 0, 0.5) 82%,
-    rgba(0, 0, 0, 0.66) 88%,
-    rgba(0, 0, 0, 0.82) 94%,
-    black 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 50%,
-    rgba(0, 0, 0, 0.05) 58%,
-    rgba(0, 0, 0, 0.12) 64%,
-    rgba(0, 0, 0, 0.22) 70%,
-    rgba(0, 0, 0, 0.35) 76%,
-    rgba(0, 0, 0, 0.5) 82%,
-    rgba(0, 0, 0, 0.66) 88%,
-    rgba(0, 0, 0, 0.82) 94%,
-    black 100%
-  );
 }
+
+/* —— Hero stage —— */
+
+.hero-stage {
+  position: relative;
+  z-index: 1;
+}
+
+/* Desktop fallback / gradient layer (image lives on .hero-backdrop) */
+.hero-stage::before {
+  display: none;
+}
+
+/* Sin capa glass en el hero: el blur aparece solo al entrar a música */
 
 .hero-stage > * {
   position: relative;
@@ -185,8 +154,6 @@ textarea {
 
 .hero-stage > .album {
   z-index: 3;
-  isolation: isolate;
-  transform: translateZ(0);
 }
 
 /* —— Hero —— */
@@ -450,10 +417,45 @@ textarea {
   padding: clamp(5rem, 12vh, 7rem) var(--page-padding)
     clamp(2rem, 4vw, 3rem);
   scroll-margin-top: 0;
-  background-color: var(--color-black);
+  background-color: transparent;
+}
+
+/* Blur desde detrás del iframe → negro hacia Shows */
+.album::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 2, 1, 0) 0%,
+    rgba(4, 2, 1, 0.2) 18%,
+    rgba(4, 2, 1, 0.45) 40%,
+    rgba(4, 2, 1, 0.75) 68%,
+    var(--color-bg-dark) 100%
+  );
+  backdrop-filter: blur(22px) saturate(120%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 12%,
+    rgba(0, 0, 0, 0.85) 32%,
+    black 55%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 12%,
+    rgba(0, 0, 0, 0.85) 32%,
+    black 55%
+  );
 }
 
 .album__inner {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: var(--layout-width);
   margin: 0 auto;
@@ -484,7 +486,6 @@ textarea {
   position: relative;
   z-index: 1;
   width: 100%;
-  transform: translateZ(1px);
 }
 
 .album__spotify iframe {
@@ -1021,26 +1022,64 @@ textarea {
 /* —— Responsive —— */
 
 @media (max-width: 768px) {
-  /* Mobile: eliminamos el fondo desktop y el glass */
-  .hero-stage {
-    background-color: transparent;
-  }
-
-  .hero-stage::before {
-    display: none;
-  }
-
-  .hero-stage.is-bg-ended::before {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .hero-stage::after {
-    display: none;
+  .hero-backdrop {
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
+      url("/assets/hero-mobile.jpg") center top / cover no-repeat;
+    background-color: #1a1a1a;
   }
 
   .album {
-    background-color: var(--color-black);
+    background-color: transparent;
+    isolation: auto;
+    overflow: visible;
+  }
+
+  /* Mismo blur detrás del iframe → negro hacia Shows (mobile / iOS) */
+  .album::before {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(4, 2, 1, 0) 0%,
+      rgba(4, 2, 1, 0.2) 18%,
+      rgba(4, 2, 1, 0.45) 40%,
+      rgba(4, 2, 1, 0.75) 68%,
+      var(--color-bg-dark) 100%
+    );
+    backdrop-filter: blur(22px) saturate(120%);
+    -webkit-backdrop-filter: blur(22px) saturate(120%);
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.55) 12%,
+      rgba(0, 0, 0, 0.85) 32%,
+      black 55%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.55) 12%,
+      rgba(0, 0, 0, 0.85) 32%,
+      black 55%
+    );
+  }
+
+  .album__inner,
+  .album__spotify,
+  .album__spotify iframe {
+    position: relative;
+    z-index: 1;
+  }
+
+  .album__spotify iframe {
+    height: min(520px, 70vh);
   }
 
   /* Mobile: hero a altura exacta del viewport (ver hero-fix.js) */
@@ -1055,19 +1094,11 @@ textarea {
     flex-direction: column;
     justify-content: space-between;
     isolation: auto;
-    background-color: #1a1a1a;
+    background-color: transparent;
   }
 
   .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background:
-      linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.35)),
-      url("/assets/hero-mobile.jpg") center top / cover no-repeat;
-    background-color: #1a1a1a;
-    pointer-events: none;
+    display: none;
   }
 
   .hero__title {
@@ -1102,7 +1133,7 @@ textarea {
     flex-shrink: 0;
     width: 100%;
     padding: 1.25rem var(--page-padding) max(1.25rem, env(safe-area-inset-bottom));
-    background: var(--color-bg-dark);
+    background: transparent;
     box-sizing: border-box;
   }
 

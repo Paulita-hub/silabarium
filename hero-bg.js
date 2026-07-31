@@ -1,21 +1,17 @@
 (function () {
   const heroStage = document.querySelector(".hero-stage");
-  const mobileQuery = window.matchMedia("(max-width: 768px)");
+  const heroBackdrop = document.querySelector(".hero-backdrop");
 
-  if (!heroStage) return;
+  if (!heroStage || !heroBackdrop) return;
 
   function update() {
-    if (mobileQuery.matches) {
-      heroStage.classList.remove("is-bg-ended");
-      return;
-    }
-
     const stageBottom = heroStage.getBoundingClientRect().bottom;
-    heroStage.classList.toggle("is-bg-ended", stageBottom <= 0);
+    // Mantener la imagen bajo el fade hacia Shows
+    const fadeHang = window.innerHeight * 0.45;
+    heroBackdrop.classList.toggle("is-ended", stageBottom <= -fadeHang);
   }
 
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
-  mobileQuery.addEventListener("change", update);
   update();
 })();
