@@ -270,10 +270,15 @@ textarea {
 .site-nav.is-reveal .nav {
   position: relative;
   z-index: 1;
-  padding: clamp(1rem, 2.5vw, 1.5rem) 0;
+  padding-top: clamp(1rem, 2.5vw, 1.5rem);
+  padding-bottom: clamp(1.1rem, 2.75vw, 1.65rem);
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
+}
+
+.site-nav.is-scrolled.is-hero {
+  padding-bottom: clamp(0.825rem, 2.2vw, 1.1rem);
 }
 
 @media (min-width: 769px) {
@@ -283,7 +288,7 @@ textarea {
 
   .site-nav.is-reveal .nav {
     padding-top: clamp(0.75rem, 1.5vw, 1.125rem);
-    padding-bottom: clamp(0.75rem, 1.5vw, 1.125rem);
+    padding-bottom: clamp(0.825rem, 1.65vw, 1.2375rem);
   }
 
   .hero__logo {
@@ -1132,11 +1137,11 @@ textarea {
   }
 
   .site-nav.is-scrolled.is-hero {
-    padding-bottom: clamp(0.75rem, 2vw, 1rem);
+    padding-bottom: clamp(0.825rem, 2.2vw, 1.1rem);
   }
 
   .site-nav.is-reveal .nav {
-    padding-bottom: clamp(0.75rem, 2vw, 1rem);
+    padding-bottom: clamp(0.825rem, 2.2vw, 1.1rem);
   }
 
   .nav {
